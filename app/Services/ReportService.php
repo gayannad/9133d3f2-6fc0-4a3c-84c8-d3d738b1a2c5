@@ -244,18 +244,20 @@ class ReportService
                     continue;
                 }
 
-                $selectedOption = collect($question['config']['options'])->firstWhere('id', $response['response']);
-                $correctOption = collect($question['config']['options'])->firstWhere('id', $correctOptionId);
+                $option = collect($question['config']['options']);
 
-                $questionText = $question['stem'] ?? '[Question text not available]';
-                $selectedLabel = $selectedOption['label'] ?? 'N/A';
-                $selectedValue = $selectedOption['value'] ?? 'N/A';
+                $studentSelectedOption = $option->firstWhere('id', $response['response']);
+                $correctOption = $option->firstWhere('id', $correctOptionId);
+
+                $questionText = $question['stem'] ?? 'N/A';
+                $studentSelectedLabel = $studentSelectedOption['label'] ?? 'N/A';
+                $studentSelectedValue = $studentSelectedOption['value'] ?? 'N/A';
                 $correctLabel = $correctOption['label'] ?? 'N/A';
                 $correctValue = $correctOption['value'] ?? 'N/A';
-                $hint = $question['config']['hint'] ?? 'No hint available.';
+                $hint = $question['config']['hint'] ?? 'N/A';
 
                 $this->console->line("\nQuestion: {$questionText}");
-                $this->console->line("Your answer: {$selectedLabel} with value {$selectedValue}");
+                $this->console->line("Your answer: {$studentSelectedLabel} with value {$studentSelectedValue}");
                 $this->console->line("Right answer: {$correctLabel} with value {$correctValue}");
                 $this->console->line("Hint: {$hint}");
             }
